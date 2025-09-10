@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ReplicationController
+metadata:
+  name: rc-microservice-a
+  namespace: demo-ns
+spec:
+  replicas: 2
+  selector:
+    app: microservice-a
+  template:
+    metadata:
+      labels:
+        app: microservice-a
+    spec:
+      containers:
+      - name: ms-a
+        image: <dockerhub-username>/microservice-a:1.0
+        ports:
+        - containerPort: 8080
+      imagePullSecrets:
+      - name: regcred
